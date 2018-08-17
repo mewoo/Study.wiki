@@ -1,0 +1,18 @@
+Json타입 Json String -> {"test":1}
+이것을 Map형태 Map<String, Object>형으로 형변환을 시킬 때
+1이 int 형태로 Map<String, int>이렇게 들어갈 것 같지만
+1.0 double형태로 들어감.
+숫자의 제일 큰 형으로 들어가기 때문에
+예상한 결과가 안나올 수 있음.
+
+예시
+'''    
+
+        Map map = new HashMap<String, Object>();
+        map.put("test", 1);
+        Gson gson = new Gson();
+        String oo = gson.toJson(map);
+        HashMap<String, Object> lm = gson.fromJson(oo, HashMap.class);
+'''
+
+lm에는 test->1.0으로 들어감
